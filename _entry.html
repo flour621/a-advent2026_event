@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>%{ENTRY_TITLE} | %{BLOG_NAME}</title>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <main class="l-container">
+      <!-- BEGIN_MODULE Entry_Body -->
+      <!-- BEGIN notFound -->
+      <p>お探しのイベントは見つかりませんでした。</p>
+      <!-- END notFound -->
+
+      <!-- BEGIN entry:loop -->
+      <article>
+        <header>
+          <h1>{title}</h1>
+          <!-- BEGIN event_date:veil -->
+          <p>開催日：<time datetime="{event_date}[date('Y-m-d')]">{event_date}[date('Y年n月j日')]（{event_date}[date('l')|weekEN2JP]）</time></p>
+          <!-- END event_date:veil -->
+        </header>
+
+        <!-- BEGIN unit:veil -->
+        <div>
+          @include("/include/unit.html")
+        </div>
+        <!-- END unit:veil -->
+      </article>
+      <!-- END entry:loop -->
+      <!-- END_MODULE Entry_Body -->
+
+      <p><a href="%{BLOG_URL}">イベント一覧へ戻る</a></p>
+    </main>
+  </body>
+</html>

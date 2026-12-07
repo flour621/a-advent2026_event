@@ -1,0 +1,15 @@
+<!-- エントリー編集画面：イベント情報のカスタムフィールド -->
+<h2 class="acms-admin-admin-title2">イベント情報</h2>
+<table class="adminTable acms-admin-table-admin-edit">
+  <tr>
+    <th><label for="input-event_date">開催日</label><i data-acms-tooltip="イベントの開催日を入力します。記事一覧のカードと詳細ページに表示されます。" class="acms-admin-icon-tooltip js-acms-tooltip-hover"></i></th>
+    <td>
+      <input type="text" name="event_date" value="{event_date}" id="input-event_date" size="15" placeholder="例：2026-12-12" class="js-datepicker2" />
+      <input type="hidden" name="field[]" value="event_date" />
+      <input type="hidden" name="event_date:validator#dates" />
+      <!-- BEGIN event_date:validator#dates -->
+      <p class="acms-admin-text-error">開催日は「YYYY-MM-DD」形式の日付で入力してください。</p>
+      <!-- END event_date:validator#dates -->
+    </td>
+  </tr>
+</table>

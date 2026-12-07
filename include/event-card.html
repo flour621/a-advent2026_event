@@ -1,0 +1,37 @@
+<li class="c-card-list__item">
+  <article class="c-card">
+    <div class="c-card__thumbnail">
+      <!-- BEGIN_IF [{path}/nem] -->
+      <img class="c-card__image"
+           src="%{ROOT_DIR}{path}[resizeImg(640, 400)]"
+           width="640"
+           height="400"
+           alt=""<!-- BEGIN_IF [{iNum}/gt/2] -->
+           loading="lazy"
+           decoding="async"<!-- END_IF -->>
+      <!-- ELSE -->
+      <img class="c-card__image"
+           src="https://placehold.jp/1e3a5f/ffffff/640x400.png"
+           width="640"
+           height="400"
+           alt=""<!-- BEGIN_IF [{iNum}/gt/2] -->
+           loading="lazy"
+           decoding="async"<!-- END_IF -->>
+      <!-- END_IF -->
+    </div>
+    <div class="c-card__body">
+      <header class="c-card__header">
+        <h2 class="c-card__title">
+          <a class="c-card__link" href="{url}">{title}</a>
+        </h2>
+        <!-- BEGIN event_date:veil -->
+        <p class="c-card__date">開催日：<time datetime="{event_date}[date('Y-m-d')]">{event_date}[date('Y年n月j日')]（{event_date}[date('l')|weekEN2JP]）</time></p>
+        <!-- END event_date:veil -->
+      </header>
+      <!-- BEGIN summary:veil -->
+      <p class="c-card__summary">{summary}</p>
+      <!-- END summary:veil -->
+      <span class="c-card__more" aria-hidden="true">詳しく見る</span>
+    </div>
+  </article>
+</li>
