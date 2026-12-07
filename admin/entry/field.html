@@ -1,0 +1,17 @@
+<!-- イベント情報 -->
+<table class="acms-admin-table-admin-edit">
+  <tr>
+    <th><label for="input-text-event_date">開催日</label></th>
+    <td>
+      <div class="acms-admin-form-input-group" style="max-width: 15em;">
+        <input type="text" name="event_date" value="{event_date}" id="input-text-event_date" class="acms-admin-form-width-full js-datepicker2" placeholder="例）2026-12-12" autocomplete="off" />
+      </div>
+      <input type="hidden" name="field[]" value="event_date" />
+      <input type="hidden" name="event_date:validator#regex" value="@^\d\{4\}-\d\{2\}-\d\{2\}$@" />
+      <input type="hidden" name="event_date:search" value="0" />
+      <!-- BEGIN event_date:validator#regex -->
+      <p class="acms-admin-text-error">開催日は「YYYY-MM-DD」の形式で入力してください。</p>
+      <!-- END event_date:validator#regex -->
+    </td>
+  </tr>
+</table>

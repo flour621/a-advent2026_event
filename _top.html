@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    @include("/include/head.html", {"title": "イベント一覧"})
+  </head>
+  <body>
+    @include("/admin/action.html")
+    <main class="l-container">
+      <h1 class="u-visually-hidden">イベント一覧</h1>
+
+      @include("/include/event-list.html")
+    </main>
+  </body>
+</html>

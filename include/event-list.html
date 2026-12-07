@@ -1,0 +1,68 @@
+<!-- BEGIN_MODULE Entry_Summary id="event_list" -->
+<!-- BEGIN notFound -->
+<p>イベントはまだありません。</p>
+<!-- END notFound -->
+
+<!-- 記事カード（日付・概要あり） -->
+<ul class="c-card-list" role="list">
+  <!-- BEGIN unit:loop -->
+  <!-- BEGIN entry:loop -->
+  <li class="c-card-list__item">
+    <article class="c-card">
+      <div class="c-card__thumbnail">
+        <!-- BEGIN_IF [{path}/nem] -->
+        <img class="c-card__image"
+             src="%{ROOT_DIR}{path}[resizeImg(640, 400)]"
+             width="640"
+             height="400"
+             alt=""<!-- BEGIN_IF [{iNum}/gt/2] -->
+             loading="lazy"
+             decoding="async"<!-- END_IF -->>
+        <!-- ELSE -->
+        <img class="c-card__image"
+             src="https://placehold.jp/1e3a5f/ffffff/640x400.png?text=NO%20IMAGE"
+             width="640"
+             height="400"
+             alt=""<!-- BEGIN_IF [{iNum}/gt/2] -->
+             loading="lazy"
+             decoding="async"<!-- END_IF -->>
+        <!-- END_IF -->
+      </div>
+      <div class="c-card__body">
+        <header class="c-card__header">
+          <h2 class="c-card__title">
+            <a class="c-card__link" href="{url}">{title}</a>
+          </h2>
+          <!-- BEGIN_IF [{event_date}/nem] -->
+          <p class="c-card__date">開催日：<time datetime="{event_date}">{event_date}[date('Y年n月j日')]（{event_date}[date('l')|weekEN2JP]）</time></p>
+          <!-- END_IF -->
+        </header>
+        <!-- BEGIN_IF [{summary}/nem] -->
+        <p class="c-card__summary">{summary}</p>
+        <!-- END_IF -->
+        <span class="c-card__more" aria-hidden="true">詳しく見る</span>
+      </div>
+    </article>
+  </li>
+  <!-- END entry:loop -->
+  <!-- END unit:loop -->
+</ul>
+
+<!-- ページャー -->
+<!-- BEGIN pager:veil -->
+<nav class="c-pager" aria-label="イベント一覧のページ送り">
+  <ul class="c-pager__list">
+    <!-- BEGIN backLink -->
+    <li class="c-pager__item">
+      <a class="c-pager__link -prev" href="{url}" rel="prev">前の{backNum}件を表示する</a>
+    </li>
+    <!-- END backLink -->
+    <!-- BEGIN forwardLink -->
+    <li class="c-pager__item">
+      <a class="c-pager__link -next" href="{url}" rel="next">次の{forwardNum}件を表示する</a>
+    </li>
+    <!-- END forwardLink -->
+  </ul>
+</nav>
+<!-- END pager:veil -->
+<!-- END_MODULE Entry_Summary -->

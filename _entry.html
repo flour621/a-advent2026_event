@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <!-- ユニット表示用のCSSを最も優先度の低いレイヤーとして読み込み、main.css のスタイルを優先させる -->
+    <style>@import url("/css/acms.min.css") layer(acms);</style>
+    @include("/include/head.html", {"title": "%{ENTRY_TITLE}｜イベント一覧"})
+  </head>
+  <body>
+    @include("/admin/action.html")
+    <main class="l-container">
+      <!-- BEGIN_MODULE Entry_Body -->
+      <!-- BEGIN notFound -->
+      <h1>イベントが見つかりませんでした</h1>
+      <!-- END notFound -->
+
+      <!-- BEGIN entry:loop -->
+      @include("/admin/entry/action.html")
+      <article>
+        <header class="c-card__header">
+          <h1>{title}</h1>
+          <!-- BEGIN_IF [{event_date}/nem] -->
+          <p class="c-card__date">開催日：<time datetime="{event_date}">{event_date}[date('Y年n月j日')]（{event_date}[date('l')|weekEN2JP]）</time></p>
+          <!-- END_IF -->
+        </header>
+        <!-- BEGIN unit:veil -->
+        <div class="acms-entry">
+          @include("/include/unit.html")
+        </div>
+        <!-- END unit:veil -->
+      </article>
+      <!-- END entry:loop -->
+      <!-- END_MODULE Entry_Body -->
+
+      <nav class="c-pager" aria-label="イベント一覧へ戻る">
+        <ul class="c-pager__list">
+          <li class="c-pager__item">
+            <a class="c-pager__link -prev" href="/">イベント一覧へ戻る</a>
+          </li>
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>
